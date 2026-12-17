@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <title>PROMO Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="loginView" class="login-card">
+      <div class="logo">P</div>
+      <p class="eyebrow">SECURE ADMIN AREA</p>
+      <h1>PROMO Dashboard</h1>
+      <p class="muted">Enter your administrator code to continue.</p>
+      <form id="loginForm">
+        <label for="adminCode">Admin code</label>
+        <input id="adminCode" type="password" autocomplete="current-password"
+          placeholder="Enter admin code" required maxlength="100">
+        <button type="submit">Sign in</button>
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+      <p class="footnote">Authorised administrators only.</p>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <header class="topbar">
+        <div class="brand"><div class="small-logo">P</div><span>PROMO <b>ADMIN</b></span></div>
+        <button id="logoutButton" class="secondary">Log out</button>
+      </header>
+      <div class="welcome">
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Welcome back, Administrator.</h1>
+        <p class="muted">Your admin workspace is ready.</p>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon">✓</span><p class="muted">Workspace</p><h2>Active</h2></article>
+        <article class="stat-card"><span class="stat-icon">▤</span><p class="muted">Tasks</p><h2 id="taskCount">0</h2></article>
+        <article class="stat-card"><span class="stat-icon">◷</span><p class="muted">Access</p><h2>Secure</h2></article>
+      </div>
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Manage tasks</h2></div></div>
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" placeholder="Write a task to add..." maxlength="180" required>
+          <button type="submit">Add task</button>
+        </form>
+        <p id="taskMessage" class="message" role="status"></p>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+      <p class="footnote center">PROMO Admin Dashboard</p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
